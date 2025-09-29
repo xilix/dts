@@ -1,7 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-
-import { fn } from 'storybook/test';
-
 import { Input } from './Input';
 
 const meta = {
@@ -12,9 +9,9 @@ const meta = {
   },
   tags: ['autodocs'],
   argTypes: {
-    backgroundColor: { control: 'color' },
+    value: {control: 'text'}
   },
-  args: { status: 1 },
+  args: { value: 'hovercraft' },
 } satisfies Meta<typeof Input>;
 
 export default meta;
@@ -22,7 +19,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Primary: Story = {
   args: {
-    value: "title",
+    value: "hovercraft",
     onChange: () => undefined
   },
 };

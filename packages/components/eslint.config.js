@@ -12,6 +12,7 @@ export default defineConfig([
   globalIgnores(['dist']),
   {
     files: ['**/*.{ts,tsx}'],
+    ignores: ['.storybook'],
     extends: [
       js.configs.recommended,
       tseslint.configs.recommended,
@@ -21,6 +22,10 @@ export default defineConfig([
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,
+    },
+    rules: {
+      "@typescript-eslint/no-explicit-any": 1,
+      "no-empty-pattern": 0
     },
   },
 ])

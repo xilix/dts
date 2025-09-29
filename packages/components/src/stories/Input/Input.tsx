@@ -1,5 +1,4 @@
 import { useRef, useCallback, useEffect, useState } from 'react';
-import { STATUS } from '@repo/shared-types/db';
 import styled from 'styled-components';
 import { useClickOutside } from '../hooks/useClickOutside';
 
@@ -37,7 +36,9 @@ export const Input = ({ value, onChange }: InputProps) => {
       <div className="selection" onClick={() => setEditing(true)}>{value}</div>
       )}
       {editing && (
-        <input ref={inputRef} type="text" value={value} onChange={onChange} onBlur={() => setEditing(false)} />
+        <input ref={inputRef} type="text"
+          value={value} onChange={(e) => onChange(e.target.value)}
+          onBlur={() => setEditing(false)} />
       )}
     </InputContainer>
   )

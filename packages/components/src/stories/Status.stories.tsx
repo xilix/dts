@@ -1,7 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-
-import { fn } from 'storybook/test';
-
 import { Status } from './Status';
 
 const meta = {
@@ -12,7 +9,7 @@ const meta = {
   },
   tags: ['autodocs'],
   argTypes: {
-    backgroundColor: { control: 'color' },
+    status: {control: 'number'}
   },
   args: { status: 1 },
 } satisfies Meta<typeof Status>;
