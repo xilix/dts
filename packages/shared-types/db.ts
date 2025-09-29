@@ -9,7 +9,7 @@ export interface Task {
   id: number;
   title: string;
   status: STATUS;
-  progress: number;
+  due_date: number;
   last_update: number;
 }
 
