@@ -43,6 +43,7 @@ export const createTask = (task: TaskPostRequest) => {
             return;
           }
 
+          /* eslint-disable-next-line  @typescript-eslint/no-explicit-any */
           const id = (this as any)?.lastID;
           logger.info(`inserted ${id}`);
           resolve({
@@ -76,6 +77,7 @@ export const updateTask = async (id: number, task: TaskPostRequest) => {
             return;
           }
 
+          /* eslint-disable-next-line  @typescript-eslint/no-explicit-any */
           const id = (this as any)?.lastID;
           logger.info(`updated ${id}`);
           resolve({
@@ -96,7 +98,6 @@ export const deleteTask = async (id: number) => {
   // to return the last ID we cannot promisify because the library API
   return new Promise<Task | null>((resolve) => {
     try {
-      const last_update = new Date().getTime();
       db.run(
         `DELETE FROM Tasks WHERE id == ${id};`,
         function (err) {
@@ -106,6 +107,7 @@ export const deleteTask = async (id: number) => {
             return;
           }
 
+          /* eslint-disable-next-line  @typescript-eslint/no-explicit-any */
           const id = (this as any)?.lastID;
           logger.info(`deleted ${id}`);
           resolve(id);

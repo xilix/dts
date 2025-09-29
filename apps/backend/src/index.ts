@@ -1,6 +1,7 @@
 import path from "path";
 import express from "express";
 import { apiRouter } from './api';
+/* eslint-disable-next-line  @typescript-eslint/no-require-imports */
 const sanitizer = require("perfect-express-sanitizer");
 import { rateLimit } from 'express-rate-limit';
 import { logger } from "./logger";
