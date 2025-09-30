@@ -13,7 +13,9 @@ const StatusContainer = styled.div`
   }
 
   .options {
+    background-color: #fff;
     position: absolute;
+    z-index: 10;
     list-style: none;
 
     box-shadow: 1px 1px 3px 1px;

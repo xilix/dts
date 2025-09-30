@@ -35,7 +35,7 @@ router.post('/task/:taskid', async (req, res) => {
   }
 
   res.status(204);
-  res.send(null);
+  res.send(newTask);
 });
 
 router.put('/task', async (req, res) => {
@@ -62,7 +62,7 @@ router.delete('/task/:taskid', async (req, res) => {
   }
 
   res.status(204);
-  res.send(null);
+  res.send(deletedId);
 });
 
 export const apiRouter = router;

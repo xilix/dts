@@ -7,6 +7,8 @@ const InputContainer = styled.div`
 
   .selection {
     cursor: pointer;
+    min-width: 100px;
+    min-height: 14px;
   }
 
 `
@@ -14,9 +16,10 @@ const InputContainer = styled.div`
 export interface InputProps {
   value: string;
   onChange(st: string): void;
+  onPersist(): void;
 }
 
-export const Input = ({ value, onChange }: InputProps) => {
+export const Input = ({ value, onChange, onPersist }: InputProps) => {
   const outisdeRef = useRef(null);
   const inputRef = useRef(null);
   const [editing, setEditing] = useState(false);
@@ -38,7 +41,7 @@ export const Input = ({ value, onChange }: InputProps) => {
       {editing && (
         <input ref={inputRef} type="text"
           value={value} onChange={(e) => onChange(e.target.value)}
-          onBlur={() => setEditing(false)} />
+          onBlur={() => {setEditing(false); onPersist()}} />
       )}
     </InputContainer>
   )

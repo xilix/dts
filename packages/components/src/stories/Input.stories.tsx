@@ -20,7 +20,8 @@ type Story = StoryObj<typeof meta>;
 export const Primary: Story = {
   args: {
     value: "hovercraft",
-    onChange: () => undefined
+    onChange: () => undefined,
+    onPersist: () => undefined
   },
 };
 

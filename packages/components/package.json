@@ -10,10 +10,10 @@
     "build-storybook": "storybook build"
   },
   "exports": {
-    ".": "./stories/index.ts",
-    "./Input": "./stories/Input/index.ts",
-    "./Status": "./stories/Status/index.ts",
-    "./Table": "./stories/Table/index.ts"
+    ".": "./src/stories/index.ts",
+    "./Input": "./src/stories/Input/index.ts",
+    "./Status": "./src/stories/Status/index.ts",
+    "./Table": "./src/stories/Table/index.ts"
   },
   "dependencies": {
     "@repo/shared-types": "*",

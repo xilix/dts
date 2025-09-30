@@ -58,7 +58,7 @@ export const ListTable = styled.table<{variant?: string}>`
   };
   ` : ''}
 
-  @media (max-width: 800px) {
+  @media (max-width: 900px) {
     thead {
       display: none;
     }
