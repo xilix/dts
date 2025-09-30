@@ -19,6 +19,7 @@ export const useCreateInvoice = () => {
     mutationFn: createTask,
     onSuccess: async (res: Task) => {
       await queryClient.cancelQueries({ queryKey: ['useTasks']});
+      /* eslint-disable-next-line  @typescript-eslint/no-explicit-any */
       const previous: any = queryClient.getQueryData(['useTasks']);
 
       const next = {...previous};

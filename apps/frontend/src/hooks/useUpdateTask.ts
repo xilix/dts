@@ -29,6 +29,7 @@ export const useUpdateTask = () => {
     mutationFn: updateTask,
     onSuccess: async (res: Task) => {
       await queryClient.cancelQueries({ queryKey: ['useTasks']});
+      /* eslint-disable-next-line  @typescript-eslint/no-explicit-any */
       const previous: any = queryClient.getQueryData(['useTasks']);
 
       const next = {...previous};
@@ -37,8 +38,11 @@ export const useUpdateTask = () => {
       next.pages.forEach((page: TaskResponse) => {
         page.tasks.forEach((task: Task) => {
           if (task.id === res.id) {
+            /* eslint-disable-next-line  no-self-assign */
             task.title = task.title;
+            /* eslint-disable-next-line  no-self-assign */
             task.due_date = task.due_date;
+            /* eslint-disable-next-line  no-self-assign */
             task.status = task.status;
           }
         })

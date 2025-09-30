@@ -20,6 +20,7 @@ export const useTasks = () => {
 
   return {
     ...tasks,
+    /* eslint-disable-next-line  @typescript-eslint/no-explicit-any */
     tasks: (tasks.data as any)?.pages.reduce((acc: any, page: any) => acc.concat(page.tasks), []) as any || []
   };
 }
