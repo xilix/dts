@@ -1,7 +1,9 @@
 {
   "private": true,
   "scripts": {
+    "start": "cd apps/image && pnpm run run",
     "build": "turbo run build",
+    "postbuild": "cd apps/image && pnpm run buildImage",
     "dev": "turbo run dev",
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\""

@@ -1,0 +1,23 @@
+{
+  "name": "image",
+  "version": "0.1.0",
+  "private": true,
+  "license": "ISC",
+  "scripts": {
+    "prebuildImage": "npm run copy",
+    "buildImage": "docker image build --tag taskslist .",
+    "removeImage": "docker rmi taskslist",
+    "run": "docker run -d -p 8080:8080 taskslist",
+    "copy": "npm run copy:server && npm run copy:client",
+    "precopy:server": "shx rm -rf ./artifcat",
+    "copy:server": "shx mkdir ./artifcat && shx cp -r ../backend/package.json ./artifcat/package.json  && shx cp -r ../backend/dist/* ./artifcat",
+    "precopy:client": "shx rm -rf ./artifcat/public",
+    "copy:client": "shx cp -r ../frontend/dist ./artifcat/public"
+  },
+  "dependencies": {
+  },
+  "devDependencies": {
+    "shx": "^0.4.0"
+  }
+}
+

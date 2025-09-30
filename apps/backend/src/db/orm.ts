@@ -1,6 +1,6 @@
 import { db } from './init'
-import { Task } from '@repo/shared-types/db';
-import { TaskPostRequest } from '@repo/shared-types/api';
+import { Task } from '../../../../packages/shared-types/db';
+import { TaskPostRequest } from '../../../../packages/shared-types/api';
 import { logger } from '../logger';
 import util from 'util';
 

@@ -40,22 +40,22 @@ const Row = ({task}: RowProps) => {
 
   return (
     <tr>
-      <td>
+      <td data-content="Title">
         <Suspense fallback={title}>
           <Input value={title} onChange={setTitle} onPersist={persist} />
         </Suspense>
       </td>
-      <td>
+      <td data-content="Status">
         <Suspense fallback={null}>
           <Status status={status} onChangeStatus={handeChangeStatus} />
         </Suspense>
       </td>
-      <td className='time'>
+      <td className='time' data-content="Due Date">
         <Suspense fallback={dueDate}>
           <Input value={dueDate} onChange={setDueDate} onPersist={persist} />
         </Suspense>
       </td>
-      <td className='actions'><a href="#" onClick={() => deleteTask(task.id)}>🗑️</a></td>
+      <td className='actions' data-content=""><a href="#" onClick={() => deleteTask(task.id)}>🗑️</a></td>
     </tr>
   );
 };
@@ -70,9 +70,9 @@ export const App = () => {
       <ListTable>
         <thead>
           <tr>
-            <th>title</th>
-            <th>status</th>
-            <th className='time'>due date</th>
+            <th>Title</th>
+            <th>Status</th>
+            <th className='time'>Due Date</th>
             <th className='actions'></th>
           </tr>
         </thead>

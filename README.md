@@ -1,32 +1,54 @@
-# `Turborepo` Vite starter
+# Introduction #
 
-This is a community-maintained example. If you experience a problem, please submit a pull request with a fix. GitHub Issues will be closed.
+This project is a monorepo that sets a frontend and a backend.
+The aim is to create a docker image with the server and the frontend runing in the same end point.
 
-## Using this example
+First you will need to install the dependnecies by running
 
-Run the following command:
-
-```sh
-npx create-turbo@latest -e with-vite-react
+```
+npm run install
 ```
 
-## What's inside?
+then build the frontend and the backend and the images by running
 
-This Turborepo includes the following packages and apps:
+```
+npm run build
+```
 
-### Apps and Packages
+this will create a image with the tag taskslist. You can run a container from this image with
 
-- `web`: react [vite](https://vitejs.dev) ts app
-- `@repo/ui`: a stub component library shared by `web` application
-- `@repo/eslint-config`: shared `eslint` configurations
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+```
+npm run start
+```
 
-Each package and app is 100% [TypeScript](https://www.typescriptlang.org/).
+this will start the server at
 
-### Utilities
+```
+http://localhost:8080
+```
 
-This Turborepo has some additional tools already setup for you:
+accesing this endpoint with the browser will show the frontend static files interacting with the backend which will also be running with an api endpoint at http://localhost:8080/api
+there is also a postmab collection at `apps/backend/dts.postman_collection.json`
 
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
+# Backend #
+The backend can be found at `apps/backend`. Is a simple express.js app wirten with typescript. It uses a sqlite as a data base but this is running in memory. It shouldn have been in a dedicated pod instead but this is a small increment as to do so, it will require only to modify the line that is starting sqlite from memory and connect instead with the external sever. Also it might provide a useful mode for test e2e the api.
+
+You can also run locally the backend server by running `npm run start` at `apps/backend`. This will start the backend at http://localhost:8080
+
+The backend has protection in place against XSS, sqliInjection and DDoS atacks
+
+# Frontend #
+The frontend is a simple react app. It can be found at `apps/frontend`. It uses a component library at `packages/components` which is a storybook package. 
+
+You can also run locally the frontend dev server by running `npm run dev` at `apps/frontend`. You will need to have running the backend at localhost port 8080. See *Baceknd*.
+
+Also you can inspect the storybook by running `npm run storybook` at `packages/components`
+
+# Imrpovments #
+I could have set this system to run inside minikube but perhaps it would have been too much. To create the image is a good starting point. This image later can be pushed to a private docker repo in a CI/CD pipeine and from there it could be used in a kubernetes deployable.
+
+The process to copy all the dependencies to generate the docker image is bit clunky. It can be better improve so the backend can fully use the monorepo workspace dependencies.
+
+There is a bug in the remove icon in the frontend. The task is actually removed but the table is not refreshed. Refreshing the browser will update the table to the new state.
+
+I should have add more tests. The api it has a good e2e test coverage but the frontend I have rushed it. However in that situation I would have also prioratized the backend coverage as in my opinion, is a more critical system.

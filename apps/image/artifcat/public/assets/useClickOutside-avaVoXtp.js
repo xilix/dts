@@ -1,0 +1,1 @@
+import{r as s}from"./index-xqPtxtO-.js";const u=(e,t)=>{s.useEffect(()=>{const n=r=>{e.current&&!e.current.contains(r.target)&&t()};return document.addEventListener("mousedown",n),()=>{document.removeEventListener("mousedown",n)}},[e,t])};export{u};

@@ -39,7 +39,7 @@ server.stdout.on('data', chunk => {
   }
 });
 
-// We run the test defined in the postman collection songListApi.postman_collection.json
+// We run the test defined in the postman collection dts.postman_collection.json
 started.then(() => {
   newman.run({
     collection: require('./dts.postman_collection.json'),
